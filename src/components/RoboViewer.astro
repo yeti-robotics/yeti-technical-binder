@@ -1,0 +1,62 @@
+---
+
+---
+
+<div id="robot-canvas" class="w-full h-96 rounded-xl overflow-hidden"></div>
+
+<script>
+    import * as THREE from "three";
+
+    const scene = new THREE.Scene();
+    scene.background = null; // can delete this in the future since we ideally want a clear background(b4 it was black)
+
+    const camera = new THREE.PerspectiveCamera(
+        3,
+        window.innerWidth / window.innerHeight, // aspect ratio
+        0.1, // near plane
+        1000, // far plane
+    );
+    camera.position.z = 3;
+
+    const canvasContainer = document.getElementById("robot-canvas");
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(canvasContainer.clientWidth, canvasContainer.clientHeight);
+    canvasContainer.appendChild(renderer.domElement);
+
+    const textureLoader = new THREE.TextureLoader();
+    const logoTexture = textureLoader.load("/yeti-logo-2017.png");
+
+    const geometry = new THREE.PlaneGeometry(3, 1.6);
+    const material = new THREE.MeshBasicMaterial({
+        map: logoTexture,
+        transparent: true,
+    });
+
+    const logo = new THREE.Mesh(geometry, material);
+    scene.add(logo);
+
+    let time = 0;
+
+    function animate() {
+        requestAnimationFrame(animate);
+        time = time + 0.012;
+
+        logo.rotation.y = time;
+
+        logo.rotation.y = Math.sin(time * 0.07) * 0.03;
+
+        const scale = 1 * Math.sin(time * 1.5) * 0.03;
+        logo.scale.set(scale, scale, 100);
+
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+        const width = canvasContainer.clientWidth;
+        const height = canvasContainer.clientHeight;
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height);
+    });
+</script>

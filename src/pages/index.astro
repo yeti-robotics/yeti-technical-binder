@@ -1,20 +1,15 @@
 ---
-const teamName = "YETI Robotic";
-const teamNumber = 3506;
+import Layout from "../layouts/Layout.astro";
+import RoboViewer from "../components/RoboViewer.astro";
 ---
 
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{teamName} Technical Binder</title>
-    </head>
+<Layout title="Home">
+    <section class="max-w-6xl mx-auto px-4 pt-16 pb-8 text-center">
+        <h1 class="text-4xl font-bold mb-4">YETI Robotics Technical Binder</h1>
+        <p class="text-zinc-400">Team 3506</p>
+    </section>
 
-    <body>
-        <main>
-            <p>FRC Team {teamNumber}</p>
-            <h1>{teamName}</h1>
-            <p>2026 Technical Binder</p>
-        </main>
-    </body>
-</html>
+    <section class="max-w-6xl mx-auto px-4 py-8">
+        <RoboViewer />
+    </section>
+</Layout>
