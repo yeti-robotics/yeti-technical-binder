@@ -1,0 +1,80 @@
+<div class="mechanical-viewer">
+    <canvas data-mechanical-canvas></canvas>
+</div>
+
+<script>
+    import * as THREE from "three";
+
+    const canvas = document.querySelector<HTMLCanvasElement>(
+        "[data-mechanical-canvas]",
+    );
+
+    if (!canvas) {
+        throw new Error("Mechanical viewer canvas was not found");
+    }
+
+    // The scene is the 3D world.
+    const scene = new THREE.Scene();
+
+    // PerspectiveCamera mimics how human vision works.
+    const camera = new THREE.PerspectiveCamera(
+        45,
+        canvas.clientWidth / canvas.clientHeight,
+        0.1,
+        100,
+    );
+
+    camera.position.set(0, 1, 5);
+
+    // The renderer draws the scene onto our canvas.
+    const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: false,
+        alpha: true, // keeping it clear here so it looks better and maybe change l8r down the raod
+    });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+
+    // Temporary geometry. We will replace this with the robot model later.
+    const geometry = new THREE.BoxGeometry(2.5, 1, 2);
+
+    const material = new THREE.MeshStandardMaterial({
+        color: 0x18181b,
+        metalness: 0.65,
+        roughness: 0.3,
+    });
+
+    const mechanism = new THREE.Mesh(geometry, material);
+    scene.add(mechanism);
+
+    // MeshStandardMaterial requires lighting.
+    const mainLight = new THREE.DirectionalLight(0xffffff, 4);
+    mainLight.position.set(4, 5, 4);
+    scene.add(mainLight);
+
+    const fillLight = new THREE.AmbientLight(0x54b6e5, 2);
+    scene.add(fillLight);
+
+    function animate() {
+        mechanism.rotation.y += 0.005;
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+<style>
+    .mechanical-viewer {
+        width: 100%;
+        height: 32rem;
+    }
+
+    canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+</style>

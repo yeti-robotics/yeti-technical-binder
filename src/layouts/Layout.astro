@@ -17,7 +17,7 @@ const { title = "YETI Technical Binder" } = Astro.props;
     </head>
     <body class="bg-[#54B6E5] text-zinc-100 min-h-screen antialiased">
         <header
-            class="border-b border-zinc-800 bg-white backdrop-blur sticky top-0 z-50"
+            class="border-b bg-white opacity-60 backdrop-blur sticky top-0 z-50"
         >
             <div
                 class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between"
@@ -27,38 +27,33 @@ const { title = "YETI Technical Binder" } = Astro.props;
                     class="flex items-center gap-2 font-semibold tracking-tight"
                 >
                     <span class="text-[#54B6E5]">YETI</span>
-                    <span class="text-zinc-400 text-sm font-normal">3506</span>
+                    <span class="text-zinc-600 text-sm font-normal">3506</span>
                 </a>
-
                 <nav class="flex items-center gap-6 text-sm">
                     <a
-                        href="#"
-                        class="text-zinc-400 hover::text-white transition"
-                    >
-                        Home
-                    </a>
-                    <a
-                        href="#robot"
-                        class="text-zince-400 hover::text-white transition"
-                    >
-                        Robot
-                    </a>
-                    <a
                         href="#mechanical"
-                        class="text-zince-400 hover::text-white transition"
+                        class="text-zinc-600 transition hover:text-[#54B6E5]"
                     >
                         Mechanical
                     </a>
+
                     <a
-                        href="#Software"
-                        class="text-zince-400 hover::text-white transition"
+                        href="#electrical"
+                        class="text-zinc-600 transition hover:text-[#54B6E5]"
+                    >
+                        Electrical
+                    </a>
+
+                    <a
+                        href="#software"
+                        class="text-zinc-600 transition hover:text-[#54B6E5]"
                     >
                         Software
                     </a>
 
                     <a
                         href="#yetitech"
-                        class="text-zince-400 hover::text-white transition"
+                        class="text-zinc-600 transition hover:text-[#54B6E5]"
                     >
                         YETI Tech
                     </a>
@@ -70,15 +65,13 @@ const { title = "YETI Technical Binder" } = Astro.props;
             <slot />
         </main>
 
-        <footer class="border-t border-zinc-800 mt-16 py-10">
+        <footer class="mt-16 border-t border-white/20 py-10">
             <div
-                class="max-w-6xl mx-auto px-4 text-center text-sm text-zinc-500"
+                class="mx-auto max-w-6xl px-4 text-center text-sm text-white/70"
             >
-                <p class="font-medium text-zinc-400">
-                    YETI Robotics • Team 3506
-                </p>
+                <p class="font-medium text-white">YETI Robotics • Team 3506</p>
                 <p class="mt-1">North Carolina</p>
-                <p class="mt-3 text-zinc-600">2026 Technical Binder</p>
+                <p class="mt-3 text-white/60">2026 Technical Binder</p>
             </div>
         </footer>
     </body>
